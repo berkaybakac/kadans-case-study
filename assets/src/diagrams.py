@@ -72,8 +72,9 @@ class Svg:
             self.add(f'<circle cx="{x + 32}" cy="{y + 29}" r="13" fill="{self.t[accent]}"/>')
             self.text(x + 32, y + 34, str(number), size=13, color="on_accent", weight=700, anchor="middle")
             tx = x + 54
-        self.text(tx, y + 34, title, size=16, weight=650, color="muted" if dash else "ink")
-        self.lines(x + 20, y + 62, body, size=size)
+        title_lines = title.splitlines()
+        self.lines(tx, y + 34, title_lines, size=16, gap=18, weight=650, color="muted" if dash else "ink")
+        self.lines(x + 20, y + 62 + 11 * (len(title_lines) - 1), body, size=size)
 
     def render(self):
         markers = "".join(
@@ -112,11 +113,11 @@ def price_to_speaker(t):
     header(s, "From a price change to the speaker", "Eligible discounts flow in automatically: facts from the ERP, words from the model, numbers from code.")
     legend(s, 700, 50, [("server", "Kadans server", None), ("amber", "Tellal", None), ("pi", "Branch Pi", None)])
     steps = [
-        ("server", "Eligible ERP discount", ["Go collector reads the", "customer's SQL Server", "ERP per branch"]),
+        ("server", "Eligible discount", ["Go collector reads the", "customer's SQL Server", "ERP per branch"]),
         ("server", "Facts verified", ["product, old and new", "price, validity: checked", "in code, not by a model"]),
         ("amber", "Model writes copy", ["a Turkish template", "around placeholders;", "prices stay in code"]),
         ("amber", "Guard, then fill", ["any digit is rejected;", "code inserts the prices", "and the dates"]),
-        ("amber", "Speech", ["one voice; rejected copy", "falls back to a verified", "sentence, same voice"]),
+        ("amber", "Speech", ["eligible copy refusal:", "speech for standard copy", "speech must succeed"]),
         ("server", "Loudness", ["target −16 LUFS,", "−1.5 dBTP ceiling,", "48 kHz MP3"]),
         ("server", "Stored by hash", ["named by its SHA-256;", "identical audio is", "stored only once"]),
         ("server", "New plan revision", ["declarative, versioned,", "byte-stable; no play", "command exists"]),
@@ -236,11 +237,11 @@ def releases(t):
     s = Svg(1200, 420, "How a release reaches the stores, and what happens when it fails", t)
     header(s, "Safe releases", "Customer servers update themselves overnight and report the outcome.")
     steps = [
-        ("server", "Windows checks", ["clean runners: fresh,", "customer upgrade paths,", "rolled-back updates"]),
+        ("server", "Standard\nWindows checks", ["clean runners: fresh,", "customer upgrade paths,", "recovery scenarios"]),
         ("server", "Sign", ["Ed25519 key that", "never leaves the", "owner's machine"]),
         ("server", "Office canary", ["installs it first and", "reports the outcome", "to the fleet hub"]),
-        ("server", "Customers, at night", ["each customer server,", "03:15, by default only", "what the canary installed"]),
-        ("pi", "Players follow", ["each Pi updates from", "its own server, only", "if its code changed"]),
+        ("server", "Nightly updates", ["each customer server,", "03:15, by default only", "what the canary installed"]),
+        ("pi", "Players follow", ["Updater or player changed", "in its own server release.", "Dependencies: manual."]),
     ]
     legend(s, 820, 50, [("server", "release and server", None), ("pi", "branch players", None)])
     for i, (accent, title, body) in enumerate(steps):
@@ -252,8 +253,8 @@ def releases(t):
     s.lines(40, 324, ["each stage has", "its own recovery"], size=13.5)
     fails = [
         (2, ["customers keep the", "release they run"]),
-        (3, ["a failed changeover", "restores and reports"]),
-        (4, ["no healthy player in 90 s:", "switch back to the old one"]),
+        (3, ["Protected changeover:", "attempt restore and report"]),
+        (4, ["Failed post-restart check:", "attempt rollback"]),
     ]
     for col, body in fails:
         x = COLS[col]

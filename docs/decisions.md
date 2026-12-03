@@ -16,10 +16,10 @@ Each entry gives the choice, why, and what was rejected; costs where they matter
 - **Cost.** Two protocols to operate.
 - **Rejected.** Plans delivered over MQTT; a transactional publication outbox, which would have given the broker database access.
 
-## At-most-once announcements
+## Playback claims
 
-- **Choice.** A player claims each announcement on disk (fsync and atomic rename) before it ducks the music. After a crash, an unfinished claim is dropped and reported, never replayed.
-- **Why.** A promotion repeated after a power cut costs trust; a missed one costs nothing and appears in the panel with its reason.
+- **Choice.** The player saves a claim before ducking. After restart it drops and reports any unfinished occurrence whose claim survives.
+- **Why.** A repeated announcement disrupts the store. The panel distinguishes a reported drop from a missing report.
 - **Cost.** A power cut can cost one announcement; the rotation offers the campaign again later.
 - **Rejected.** At-least-once playback.
 
@@ -38,7 +38,7 @@ Each entry gives the choice, why, and what was rejected; costs where they matter
 
 ## Language model behind guardrails
 
-- **Choice.** The model writes only the words around four placeholders; code inserts product, prices and dates as spoken Turkish. Today-only, last-day and branch-exclusive openings are computed from ERP facts, and an advertising-law content policy filters restricted products before any model call.
+- **Choice.** The model writes only the words around four placeholders; code inserts product, prices and dates as spoken Turkish. Today-only, last-day and branch-exclusive openings are computed from ERP facts, and stock-code exclusions and product-name rules filter matching offers before generation.
 - **Why.** Natural copy without trusting the model with facts.
 - **Cost.** Copy is less free-form, and each new wording is a new versioned profile, tried on sample campaigns before it goes live.
 - **Rejected.** Checking numbers after generation. Details in [Tellal](tellal.md).
@@ -55,18 +55,18 @@ Each entry gives the choice, why, and what was rejected; costs where they matter
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/releases-dark.svg">
-  <img alt="Release path: Windows checks, signing, office canary, customer servers at night, players follow; each stage with its own recovery" src="../assets/releases-light.svg">
+  <img alt="Release path with standard Windows checks, signing and the default office canary. Protected changeover can attempt restoration. Pi updates can attempt rollback after a failed restart check." src="../assets/releases-light.svg">
 </picture>
 
-- **Choice.** Releases are signed offline with Ed25519 over a domain-separated message. Each night the customer server's Go self-update checks for the release it is offered; when there is a new one, it verifies host, signature, size and SHA-256, installs silently, and restores the previous release if the service changeover fails. By default a customer is offered only the release the office canary reported installing successfully. Pis pull the player of their own server's release.
-- **Why.** Nobody at the customer has to run a setup program; TLS proves who you talk to, the signature proves what you install, and the canary proves that it works.
+- **Choice.** Releases are signed offline with Ed25519 over a domain-separated message. Each night the customer server's Go self-update checks for the release it is offered; when there is a new one, it verifies host, signature, size and SHA-256, installs silently. During protected changeover, Setup attempts to restore the available prior release and any completed database backup, and attempts to report the outcome. By default a customer is offered only the release the office canary reported installing successfully. Pis pull the player of their own server's release.
+- **Why.** Nobody at the customer has to run a setup program; TLS proves who you talk to, the signature proves what you install, and the canary records a successful office install.
 - **Cost.** A fix reaches customers a night after the canary takes it.
 - **Rejected.** Pis updating from a cloud service, which would need per-device work and data leaving the customer's network.
 
-## Credentials a stolen database cannot use
+## Device credentials
 
 - **Choice.** Device credentials are 256 random bits; the server stores only their SHA-256 digest, compares in constant time and derives scope from the credential. Rotation overlaps old and new credentials. Credentials are issued to a chosen branch by an operator, or sealed to the owner's key by the customer's own server for a branch still waiting for its Pi.
-- **Why.** A stolen database holds no usable credential, a credential rotates without taking a store offline, and a poll costs no database write.
+- **Why.** Device-token digests cannot authenticate a player. Rotation can overlap, and a poll needs no database write.
 - **Cost.** Lost credentials can only be reissued.
 - **Rejected.** JWTs, per-poll database writes, and pairing unassigned devices, which would need an unauthenticated endpoint.
 

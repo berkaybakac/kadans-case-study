@@ -2,6 +2,6 @@
 
 Tellal has its own case study: **[berkaybakac/tellal-case-study](https://github.com/berkaybakac/tellal-case-study)** (LLM guardrails, idempotency, spend limits and cost attribution, scoped keys and versioned profiles, operations).
 
-What Kadans uses from it: copy and speech through its `/v1` API with request IDs derived from the exact input, so identical input across branches is written and spoken once; the signed release catalog; relays for sealed nightly backups and device files; and a panel view of the Kadans fleet hub.
+Kadans derives request IDs from the input. A matching completed request within the same installation identity can replay its stored result. An eligible retry after a lost reply can call the supplier again. Kadans also uses Tellal’s signed release catalog, sealed backup and device-file relays, and fleet panel.
 
 [Back to the case study](../README.md)
