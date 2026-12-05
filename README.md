@@ -1,6 +1,6 @@
 # Kadans
 
-**Kadans puts music and spoken promotions into the stores of a grocery chain with more than 20 branches. Two rules shaped it: no language model is trusted with a price, and no store falls silent because headquarters is unreachable. One store's player has reported 500+ completed announcement plays.**
+**I built Kadans to play music and spoken promotions for a grocery chain with 20+ registered branches. In the branch where it is active, the player has reported 500+ completed announcement plays ([field evidence](#field-evidence)).** Two rules shaped the system. Code supplies every price, and players keep their schedule when they lose contact with headquarters.
 
 The server does not send play commands. It publishes a versioned plan for each branch: music, opening hours, prayer-time quiet periods and announcements. A player that missed a message is right again after its next fetch, an offline store keeps following its last plan, and proof of play arrives when it reconnects. Eligible discounts come from the chain's SQL Server ERP, the model writes only the words around placeholders, and code puts in every price.
 
@@ -78,7 +78,7 @@ Kadans uses [Tellal](https://github.com/berkaybakac/tellal-case-study) for paid 
 
 ## How I work
 
-I document the trade-offs behind the architecture and releases. I removed the pre-play claim and hash checks individually and watched their tests fail. I use Claude Code and Codex daily as coding agents under test-enforced repository rules and per-step approval, and verify every change and review finding against the code myself.
+I document the trade-offs behind the architecture and releases. I removed the pre-play claim and hash checks individually and watched their tests fail. I use Claude Code and Codex daily as coding agents, within repository rules and tests I set, and I check every change and review finding against the code myself.
 
 ## Read more
 
