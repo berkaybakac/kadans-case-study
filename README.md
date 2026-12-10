@@ -29,7 +29,7 @@ I designed, built and run it as the sole engineer, from first commit to the cust
 
 ## Field evidence
 
-One of 23 registered branches was active. From 16 November to 04:30 on 26 November 2026 (local), its player reported 567 completed plays from 2,225 published occurrences, including 233 on each of 24 and 25 November. It reported 29.8 music hours and 14 prayer silences on 23 to 25 November.
+One of 23 registered branches was active. From 16 November to 04:30 on 26 November 2026 (local), its player reported 567 completed plays, including 233 on each of 24 and 25 November. The plan held 2,225 scheduled occurrences, repeats included, and the window opens a week before the first recorded play on 23 November, so the two numbers are not a completion rate. It reported 29.8 music hours and 14 prayer silences on 23 to 25 November.
 
 ## Architecture
 
